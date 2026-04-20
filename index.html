@@ -1,0 +1,282 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body, .wrap { font-family: 'DM Sans', sans-serif; }
+
+.wrap { padding: 1.5rem 0; }
+
+.header { text-align: center; margin-bottom: 2rem; }
+.header h1 { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: var(--color-text-primary); letter-spacing: -0.5px; }
+.header p { font-size: 13px; color: var(--color-text-secondary); margin-top: 6px; }
+
+.tabs { display: flex; gap: 8px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.tab { padding: 7px 16px; border-radius: 20px; border: 0.5px solid var(--color-border-secondary); background: transparent; font-size: 13px; font-family: 'DM Sans', sans-serif; font-weight: 500; cursor: pointer; color: var(--color-text-secondary); transition: all 0.15s; }
+.tab:hover { background: var(--color-background-secondary); color: var(--color-text-primary); }
+.tab.active { background: var(--color-text-primary); color: var(--color-background-primary); border-color: var(--color-text-primary); }
+
+.section { display: none; }
+.section.visible { display: block; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+
+.card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; cursor: pointer; transition: border-color 0.15s; }
+.card:hover { border-color: var(--color-border-primary); }
+
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; }
+.card-name { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 500; color: var(--color-text-primary); line-height: 1.3; }
+.price { font-size: 12px; color: var(--color-text-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: 4px; padding: 2px 7px; white-space: nowrap; }
+
+.cuisine { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 8px; }
+
+.desc { font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 10px; }
+
+.gf-section { border-top: 0.5px solid var(--color-border-tertiary); padding-top: 10px; }
+.gf-label { font-size: 11px; font-weight: 500; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 5px; }
+.gf-text { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+
+.gf-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; padding: 3px 9px; border-radius: 12px; margin-bottom: 6px; font-weight: 500; }
+.gf-good { background: #EAF3DE; color: #3B6D11; }
+.gf-ok { background: #FAEEDA; color: #854F0B; }
+.gf-caution { background: #FCEBEB; color: #A32D2D; }
+
+.address { font-size: 11px; color: var(--color-text-tertiary); margin-top: 8px; }
+
+.dot-good { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #639922; }
+.dot-ok { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #BA7517; }
+.dot-caution { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #E24B4A; }
+</style>
+
+<div class="wrap">
+  <div class="header">
+    <h1>Tonight's Dinner Guide 🍽</h1>
+    <p>15 restaurants across Scottsdale, Tempe & Downtown</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('scottsdale')">Scottsdale / North PHX</button>
+    <button class="tab" onclick="showTab('tempe')">Tempe</button>
+    <button class="tab" onclick="showTab('downtown')">Downtown Phoenix</button>
+  </div>
+
+  <div class="section visible" id="scottsdale">
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-top"><span class="card-name">Nobu</span><span class="price">$$$$</span></div>
+        <div class="cuisine">Japanese-Peruvian Fusion · Scottsdale Fashion Square</div>
+        <div class="desc">World-famous omakase and signature dishes like Black Cod with Miso and Yellowtail Jalapeño beneath a stunning 15-ft skylight. The Scottsdale location is inside the luxury wing at Fashion Square.</div>
+        <div class="gf-section">
+          <div class="gf-label">Gluten-free</div>
+          <div class="gf-badge gf-ok"><span class="dot-ok"></span> Ask your server</div>
+          <div class="gf-text">No dedicated GF menu but staff is knowledgeable — most sauces come in GF versions, GF soy sauce available. Sushi and sashimi are generally safe. Let them know upfront.</div>
+        </div>
+        <div class="address">7014 E Camelback Rd, Scottsdale</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span class="card-name">Ocean 44</span><span class="price">$$$$</span></div>
+        <div class="cuisine">Upscale Seafood & Steak · Old Town Scottsdale</div>
+        <div class="desc">From the James Beard-nominated Mastro brothers. 18-ft raw bar with Alaskan king crab, Maine lobster, Chilean sea bass, and Australian Wagyu. Named one of OpenTable's Top 100 restaurants.</div>
+        <div class="gf-section">
+          <div class="gf-label">Gluten-free</div>
+          <div class="gf-badge gf-good"><span class="dot-good"></span> GF menu available</div>
+          <div class="gf-text">Items marked on menu. Seafood, steaks, veggie sides (roasted cauliflower, Brussels sprouts) are GF-friendly. GF dessert also available. Kitchen is not dedicated GF.</div>
+        </div>
+        <div class="address">4748 N Goldwater Blvd, Scottsdale</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span class="card-name">Maple & Ash</span><span class="price">$$$$</span></div>
+        <div class="cuisine">Wood-Fired Steakhouse · Scottsdale Waterfront</div>
+        <div class="desc">Two-Michelin-starred Chef Danny Grant's innovative steakhouse. Wood-fired classics, an award-winning wine list, and a vibe that mixes fine dining with serious energy. Oyster happy hour Mon–Fri 5–6:30pm.</div>
+        <div class="gf-section">
+          <div class="gf-label">Gluten-free</div>
+          <div class="gf-badge gf-good"><span class="dot-good"></span> Very accommodating</div>
+          <div class="gf-text">Staff walks you through GF options — many mains and sides are safe. Mention celiac by name; they know it. Off-menu GF desserts sometimes available. Not a dedicated GF kitchen.</div>
+        </div>
+        <div class="address">7135 E Camelback Rd, Scottsdale</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span class="card-name">Nick's Italian</span><span class="price">$$</span></div>
+        <div class="cuisine">Casual Italian · North Scottsdale</div>
+        <div class="desc">25-year neighborhood gem beloved for huge portions and fair prices. Classic pasta, pizza, chicken, veal — everything your nonna would make. Cozy, unpretentious, and consistently excellent.</div>
+        <div class="gf-section">
+          <div class="gf-label">Gluten-free</div>
+          <div class="gf-badge gf-good"><span class="dot-good"></span> Full GF menu</div>
+          <div class="gf-text">Dedicated GF menu with pasta, pizza crust, chicken dishes, veal — all swappable. GF items marked on menu. One of the best Italian GF options in the valley.</div>
+        </div>
+        <div class="address">13910 N Frank Lloyd Wright Blvd, Scottsdale</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span class="card-name">RA Sushi</span><span class="price">$$</span></div>
+        <div class="cuisine">Japanese / Sushi Bar · Scottsdale</div>
+        <div class="desc">Energetic sushi bar with creative rolls, inventive cocktails, and happy hour every day. Two Scottsdale locations — Old Town and North Scottsdale. Great for a lively fun night out.</div>
+        <div class="gf-section">
+          <div class="gf-label">Gluten-free</div>
+          <div class="gf-badge gf-ok"><span class="dot-ok"></span> Options available</div>
+          <div class="gf-text">GF soy sauce provided. Sushi, sashimi, and rice bowls work well GF — avoid sauces. Staff can modify happy hour items. Ask to speak with manager for celiac needs.</div>
+        </div>
+        <div class="address">13802 N Scottsdale Rd, Scottsdale</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section" id="tempe">
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-top"><span class="card-name">Kuka Sushi & Izakaya</span><span class="price">$$</span></div>
+        <div class="cuisine">Japanese Izakaya / Sushi · Apache Blvd, Tempe</div>
+        <div class="desc">Hidden gem on Apache Blvd blending traditional sushi with izakaya-style tapas. Known for torched bluefin tuna, spicy tuna tartare, yakitori, and a full bar. Perfect for groups or date night.</div>
+        <div class="gf-section">
+          <div class="gf-label">Gluten-free</div>
+          <div class="gf-badge gf-good"><span class="dot-good"></span> GF menu on request</div>
+          <div class="gf-text">Separate GF menu available — just ask. GF soy sauce. Sushi and most raw dishes are safe. Almost all non-fried items are naturally GF.</div>
+        </div>
+        <div class="address">1221 E Apache Blvd Ste 103, Tempe</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span class="card-name">Zu Izakaya</span><span class="price">$$</span></div>
+        <div class="cuisine">Japanese Izakaya · N Scottsdale Rd, Tempe</div>
+        <div class="desc">Locally-owned late-night izakaya with an oyster bar, sushi, ramen, Korean-inspired dishes, and serious cocktails. Buzzy, social, great for groups. Happy hour specials even for takeout.</div>
+        <div class="gf-section">
+          <div class="gf-label">Gluten-free</div>
+          <div class="gf-badge gf-ok"><span class="dot-ok"></span> Many options, ask server</div>
+          <div class="gf-text">Many dishes naturally GF — oysters, sashimi, rice bowls. Avoid fried items and soy-heavy marinades. Staff are helpful, happy hour items can be modified.</div>
+        </div>
+        <div class="address">2210 N Scottsdale Rd, Tempe</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span class="card-name">Matsuri Izakaya on Mill</span><span class="price">$</span></div>
+        <div class="cuisine">Japanese Fast-Casual · Mill Ave, Tempe</div>
+        <div class="desc">Laid-back izakaya on the iconic Mill Ave strip. Ramen, udon, rice bowls, gyoza, karaage, and yakitori with anime playing in the background. Great spot before or after a night out.</div>
+        <div class="gf-section">
+          <div class="gf-label">Gluten-free</div>
+          <div class="gf-badge gf-caution"><span class="dot-caution"></span> Limited GF options</div>
+          <div class="gf-text">Ramen and udon contain gluten. Rice bowls and some small plates may work. Not a GF-focused kitchen — best to call ahead if it's a concern.</div>
+        </div>
+        <div class="address">699 S Mill Ave Ste 115, Tempe</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span class="card-name">Perfect Pear Bistro</span><span class="price">$$</span></div>
+        <div class="cuisine">New American Comfort · Tempe (multiple locations)</div>
+        <div class="desc">Women-owned family bistro with a creative take on comfort food — artisan grilled cheese, salads, quinoa bowls, pastas. Great atmosphere, local ingredients, craft cocktails. Happy hour daily 11am–6pm.</div>
+        <div class="gf-section">
+          <div class="gf-label">Gluten-free</div>
+          <div class="gf-badge gf-good"><span class="dot-good"></span> GF pasta & sandwiches</div>
+          <div class="gf-text">GF pasta, GF sandwich bread, and all salad dressings are GF. Menu has GF options. Note: shared kitchen — not ideal for severe celiac. Fries are not GF-safe.</div>
+        </div>
+        <div class="address">603 W University Dr, Tempe</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span class="card-name">Gen Korean BBQ</span><span class="price">$$</span></div>
+        <div class="cuisine">All-You-Can-Eat Korean BBQ · Tempe</div>
+        <div class="desc">AYCE Korean BBQ where you grill at the table — premium meats, endless banchan, and a fun group experience that blows people away. Great value around $30/person.</div>
+        <div class="gf-section">
+          <div class="gf-label">Gluten-free</div>
+          <div class="gf-badge gf-caution"><span class="dot-caution"></span> High cross-contamination risk</div>
+          <div class="gf-text">Most marinades contain soy sauce/barley. Shared grills used for everything. Plain white rice is safe. Not recommended for celiac. Some guests bring their own GF soy sauce for plain meats.</div>
+        </div>
+        <div class="address">Tempe</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span class="card-name">Top of the Rock</span><span class="price">$$$</span></div>
+        <div class="cuisine">Contemporary American · Marriott Buttes, Tempe</div>
+        <div class="desc">Perched high above the Valley with panoramic views of Phoenix. Farm-to-table cuisine with local seasonal ingredients. The atmosphere and sunset views alone are worth the visit.</div>
+        <div class="gf-section">
+          <div class="gf-label">Gluten-free</div>
+          <div class="gf-badge gf-ok"><span class="dot-ok"></span> Some options, mixed reviews</div>
+          <div class="gf-text">GF options listed on OpenTable but real-world experiences vary. Some dishes can be modified. For celiac, call ahead — dessert options in particular are limited.</div>
+        </div>
+        <div class="address">2000 W Westcourt Way, Tempe (Marriott at the Buttes)</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section" id="downtown">
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-top"><span class="card-name">Miel de Agave</span><span class="price">$$</span></div>
+        <div class="cuisine">Modern Mexican · Downtown Phoenix</div>
+        <div class="desc">Cultural gathering place celebrating Mexican cuisine with traditional recipes and modern touches. Live music (saxophone, accordion), vibrant atmosphere, and a full bar with craft cocktails. Great for a festive night.</div>
+        <div class="gf-section">
+          <div class="gf-label">Gluten-free</div>
+          <div class="gf-badge gf-good"><span class="dot-good"></span> Good GF options</div>
+          <div class="gf-text">Naturally GF-friendly as a Mexican restaurant — corn tortillas, grilled meats, rice and beans. Staff are accommodating. Confirm specific dishes with your server.</div>
+        </div>
+        <div class="address">705 N 1st St, Phoenix</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span class="card-name">Rosso Italian</span><span class="price">$$$</span></div>
+        <div class="cuisine">Contemporary Italian · Downtown Phoenix</div>
+        <div class="desc">From the Pomo Restaurant Group — modern Italian near Footprint Center with stunning Neapolitan-style pizza, handmade pastas, fresh branzino, and a scenic patio. Great before a game or concert.</div>
+        <div class="gf-section">
+          <div class="gf-label">Gluten-free</div>
+          <div class="gf-badge gf-good"><span class="dot-good"></span> GF pasta & pizza available</div>
+          <div class="gf-text">Every pasta and pizza dish can be made GF. GF pans and pots used separately. Menu items marked. Flour imported from Italy — even the GF-sensitive diners love it here.</div>
+        </div>
+        <div class="address">2 E Jefferson St Ste 113, Phoenix</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span class="card-name">The Farish House</span><span class="price">$$$</span></div>
+        <div class="cuisine">Modern European / New American · Downtown Phoenix</div>
+        <div class="desc">Charming historic 1912 home turned wine bar and restaurant. Intimate, cozy — like dining in a friend's home. Duck confit, short rib, duck fat fingerlings, and creative cocktails. Happy hour Tue–Fri 4–6pm.</div>
+        <div class="gf-section">
+          <div class="gf-label">Gluten-free</div>
+          <div class="gf-badge gf-good"><span class="dot-good"></span> Extensive GF menu</div>
+          <div class="gf-text">GF items clearly marked on menu [gf]. Duck fat fingerlings, salads, most mains available GF. Staff knows celiac. Also have GF and vegan dessert options. One of the best GF fine dining spots downtown.</div>
+        </div>
+        <div class="address">816 N 3rd St, Phoenix</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span class="card-name">Blanco Cocina + Cantina</span><span class="price">$$</span></div>
+        <div class="cuisine">Sonoran Mexican · Downtown Phoenix</div>
+        <div class="desc">Fresh, vibrant take on Sonoran-style Mexican food. Birria tacos, enchiladas, the best margaritas, and a lively atmosphere. Downtown location near Chase Field and Footprint Center — perfect pre-game.</div>
+        <div class="gf-section">
+          <div class="gf-label">Gluten-free</div>
+          <div class="gf-badge gf-good"><span class="dot-good"></span> ~95% of menu is GF</div>
+          <div class="gf-text">Dedicated GF fryer for chips. Corn tortillas made in-house. Staff are knowledgeable about celiac. Short rib tacos, enchiladas, rice and beans are all GF-safe. Arguably the best GF Mexican in Phoenix.</div>
+        </div>
+        <div class="address">123 E Washington St, Phoenix</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span class="card-name">Mancuso's Italian</span><span class="price">$$$</span></div>
+        <div class="cuisine">Northern Italian Fine Dining · Downtown Phoenix</div>
+        <div class="desc">Family-owned institution since 1976, inspired by Frank and Agnes Mancuso's northern Italian recipes. Intimate and elegant, across from Chase Field and the Convention Center. Paella, lobster, homemade pasta, and old-world warmth.</div>
+        <div class="gf-section">
+          <div class="gf-label">Gluten-free</div>
+          <div class="gf-badge gf-good"><span class="dot-good"></span> GF menu with clear markings</div>
+          <div class="gf-text">GF items marked on menu. Pasta, paella, salads, seafood options. Staff is knowledgeable and cross-contamination procedures are followed. Red lentil GF pasta available. Great for celiac diners.</div>
+        </div>
+        <div class="address">201 E Washington St Ste 201, Phoenix</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('visible');
+  event.target.classList.add('active');
+}
+</script>
